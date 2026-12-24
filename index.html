@@ -1663,7 +1663,7 @@
           <button id="bgmToggleBtn" type="button" aria-pressed="false" class="bgm-btn hud-pill px-2.5 py-1 rounded-full bg-white/85 text-slate-700 text-xs font-bold shadow-sm transition-colors duration-300 active:scale-95">
             🔊 BGM ON
           </button>
-          <button id="verifyToggleBtn" type="button" class="hud-pill px-3 py-1 rounded-full bg-white/85 text-slate-700 text-xs font-bold shadow-sm transition-colors duration-300 active:scale-95">
+          <button id="verifyToggleBtn" type="button" class="hidden hud-pill px-3 py-1 rounded-full bg-white/85 text-slate-700 text-xs font-bold shadow-sm transition-colors duration-300 active:scale-95">
             検証モード: OFF
           </button>
         </div>
@@ -1906,7 +1906,7 @@
     <div id="titleScreen" class="absolute inset-0 z-40 overflow-hidden flex flex-col justify-between items-center p-6 text-center" style="background: radial-gradient(circle at 68% 18%, #254b7a 0%, #102042 46%, #060d1f 100%);">
       <div class="absolute inset-0 pointer-events-none opacity-90" style="background-image: radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent), radial-gradient(1px 1px at 26% 32%, #e2e8f0, transparent), radial-gradient(2px 2px at 48% 10%, #fef08a, transparent), radial-gradient(1.5px 1.5px at 84% 26%, #fff, transparent), radial-gradient(1px 1px at 18% 54%, #bae6fd, transparent), radial-gradient(1.5px 1.5px at 74% 48%, #fff, transparent), radial-gradient(1px 1px at 36% 62%, #e2e8f0, transparent), radial-gradient(1.5px 1.5px at 90% 60%, #fef9c3, transparent);"></div>
 
-      <div class="absolute pointer-events-none" style="top: 7%; right: 12%; width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fefce8 0%, #fef08a 46%, #facc15 88%, #ca8a04 100%); box-shadow: 0 0 55px rgba(254, 240, 138, 0.72), 0 0 110px rgba(253, 224, 71, 0.35);">
+      <div id="titleMoon" role="button" aria-label="月" class="absolute cursor-pointer active:scale-95 transition-transform" style="top: 7%; right: 12%; width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fefce8 0%, #fef08a 46%, #facc15 88%, #ca8a04 100%); box-shadow: 0 0 55px rgba(254, 240, 138, 0.72), 0 0 110px rgba(253, 224, 71, 0.35); z-index: 5;">
         <div style="position: absolute; left: 22%; top: 28%; width: 18px; height: 18px; border-radius: 50%; background: rgba(202, 138, 4, 0.2);"></div>
         <div style="position: absolute; left: 56%; top: 46%; width: 24px; height: 24px; border-radius: 50%; background: rgba(202, 138, 4, 0.16);"></div>
         <div style="position: absolute; left: 38%; top: 68%; width: 14px; height: 14px; border-radius: 50%; background: rgba(202, 138, 4, 0.18);"></div>
@@ -1948,7 +1948,7 @@
       <div class="absolute bottom-0 left-0 right-0 pointer-events-none" style="height: 150px; background: linear-gradient(180deg, rgba(2,6,23,0) 0%, #020617 24%, #020617 100%);"></div>
 
       <div class="relative z-10 mt-8 flex flex-col items-center">
-        <h1 class="text-8xl font-black text-white tracking-wider leading-none" style="text-shadow: 0 0 32px rgba(254, 240, 138, 0.45), 0 6px 24px rgba(2, 6, 23, 0.9);">
+        <h1 id="titleNumber" class="text-8xl font-black text-white tracking-wider leading-none transition-transform duration-150" style="text-shadow: 0 0 32px rgba(254, 240, 138, 0.45), 0 6px 24px rgba(2, 6, 23, 0.9);">
           42
         </h1>
       </div>
@@ -1957,13 +1957,13 @@
         <div class="flex flex-col gap-2 w-full">
           <div class="flex gap-2 w-full">
             <button id="playModeBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white text-slate-950 font-black text-sm shadow-lg active:scale-95 transition">
-              プレイ
+              折る！
             </button>
-            <button id="verifyModeBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm shadow-md active:scale-95 transition">
+            <button id="verifyModeBtn" type="button" class="hidden flex-1 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm shadow-md active:scale-95 transition">
               検証モード
             </button>
           </div>
-          <div class="flex gap-2 w-full pt-1.5 border-t border-slate-400/20 items-center">
+          <div id="verifySelectRow" class="hidden flex gap-2 w-full pt-1.5 border-t border-slate-400/20 items-center">
             <select id="verifyFoldSelect" aria-label="開始する回数" class="w-24 px-2 py-2 rounded-xl bg-slate-900/90 text-white font-black text-xs border border-slate-400/30 focus:outline-none text-center"></select>
             <button id="verifyFinaleBtn" type="button" class="flex-1 py-2 rounded-xl bg-sky-500 text-white font-black text-xs shadow-md active:scale-95 transition">
               この回数から検証2
@@ -2277,8 +2277,11 @@
     const retryBtnEl = document.getElementById("retryBtn");
     const toTitleBtnEl = document.getElementById("toTitleBtn");
     const titleScreenEl = document.getElementById("titleScreen");
+    const titleMoonEl = document.getElementById("titleMoon");
+    const titleNumberEl = document.getElementById("titleNumber");
     const playModeBtnEl = document.getElementById("playModeBtn");
     const verifyModeBtnEl = document.getElementById("verifyModeBtn");
+    const verifySelectRowEl = document.getElementById("verifySelectRow");
     const verifyFoldSelectEl = document.getElementById("verifyFoldSelect");
     const verifyFinaleBtnEl = document.getElementById("verifyFinaleBtn");
     const finaleOverlayEl = document.getElementById("finaleOverlay");
@@ -2308,6 +2311,8 @@
     let finaleTaps = 0;
     let alienTimer = null;
     let alienBlasted = false;
+    let moonTapCount = 0;
+    let verifyUnlocked = false;
     const FINALE_REQUIRED_TAPS = 10;
 
     // 簡易SE
@@ -2436,10 +2441,12 @@
 
     function updateVerifyButton() {
       if (verifyMode) {
+        verifyToggleBtnEl.classList.remove("hidden");
         verifyToggleBtnEl.textContent = "検証モード: ON";
         verifyToggleBtnEl.style.background = "#fbbf24";
         verifyToggleBtnEl.style.color = "#0f172a";
       } else {
+        verifyToggleBtnEl.classList.add("hidden");
         verifyToggleBtnEl.textContent = "検証モード: OFF";
         verifyToggleBtnEl.style.background = "";
         verifyToggleBtnEl.style.color = "";
@@ -3038,6 +3045,32 @@
     playModeBtnEl.addEventListener("click", () => startMode(false));
     verifyModeBtnEl.addEventListener("click", () => startMode(true));
     verifyFinaleBtnEl.addEventListener("click", startFinaleOnly);
+
+    titleMoonEl.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (verifyUnlocked) return;
+
+      moonTapCount += 1;
+      playTone(440 + moonTapCount * 10, 0.04, "sine", 0.05);
+
+      if (moonTapCount >= 42) {
+        verifyUnlocked = true;
+        titleNumberEl.textContent = "42";
+        verifyModeBtnEl.classList.remove("hidden");
+        verifySelectRowEl.classList.remove("hidden");
+        playTone(660, 0.12, "sine", 0.1);
+        setTimeout(() => playTone(880, 0.18, "sine", 0.12), 100);
+        showFeedback("検証モード解放!", "#fde047");
+      } else if (moonTapCount % 10 === 0) {
+        const displayNum = 42 - moonTapCount;
+        titleNumberEl.textContent = String(displayNum);
+        titleNumberEl.style.transform = "scale(1.18)";
+        setTimeout(() => { titleNumberEl.style.transform = ""; }, 160);
+        playTone(580, 0.08, "triangle", 0.08);
+      }
+    });
+
     window.addEventListener("keydown", (e) => {
       if (e.code === "Space") {
         if (!titleScreenEl.classList.contains("hidden")) {
