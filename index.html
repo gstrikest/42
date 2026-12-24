@@ -838,12 +838,8 @@
       100% { transform: translateX(-50%) translateZ(var(--paper-half-depth)); }
     }
     @keyframes flapTurnVertical {
-      0% {
-        transform: translateZ(-1px) rotateX(0deg);
-      }
-      100% {
-        transform: translateZ(-1px) rotateX(180deg);
-      }
+      0% { transform: translateZ(-1px) rotateX(0deg); }
+      100% { transform: translateZ(-1px) rotateX(180deg); }
     }
 
     /* ===== 42回目クライマックス：宇宙ズームアウト＆月への橋＆月面ジャンプ演出 ===== */
@@ -1274,6 +1270,10 @@
       z-index: 3;
       left: 0%;
     }
+
+    .bgm-btn[aria-pressed="true"] {
+      opacity: 0.65;
+    }
   </style>
 </head>
 <body>
@@ -1294,16 +1294,13 @@
     <div class="landmark-layer" style="z-index: 1;">
       <!-- 阿蘇山 (24回: 1.7km) -->
       <svg id="lmAso" class="landmark landmark-aso" viewBox="0 0 240 160" aria-hidden="true">
-        <!-- 立ち昇る白い噴煙 -->
         <g fill="rgba(248,250,252,0.88)">
           <circle cx="122" cy="48" r="10"/>
           <circle cx="134" cy="36" r="13"/>
           <circle cx="150" cy="26" r="15"/>
           <circle cx="168" cy="22" r="12"/>
         </g>
-        <!-- カルデラ・外輪山（阿蘇五岳風） -->
         <path d="M-20 160 L26 112 L58 102 L92 108 L112 72 L130 72 L148 102 L182 94 L218 112 L260 160 Z" fill="#16a34a"/>
-        <!-- 火口付近の茶色い岩肌 -->
         <path d="M98 108 L112 72 L130 72 L144 108 Q121 102 98 108 Z" fill="#78350f"/>
         <ellipse cx="121" cy="72" rx="10" ry="3.5" fill="#451a03"/>
       </svg>
@@ -1316,15 +1313,11 @@
 
       <!-- エベレスト8合目 (26回: 6.7km) -->
       <svg id="lmEverest" class="landmark landmark-everest" viewBox="0 0 240 160" aria-hidden="true">
-        <!-- 険しい雪山シルエット -->
         <path d="M-20 160 L38 96 L64 110 L108 26 L124 44 L150 18 L178 74 L204 64 L260 160 Z" fill="#334155"/>
-        <!-- 雪化粧 -->
         <path d="M108 26 L124 44 L118 68 L104 54 L92 66 Z" fill="#f8fafc"/>
         <path d="M150 18 L178 74 L160 66 L146 78 L136 62 L124 44 Z" fill="#f8fafc"/>
-        <!-- 8合目あたりに立てた赤いフラッグ -->
         <line x1="78" y1="68" x2="78" y2="96" stroke="#e2e8f0" stroke-width="2"/>
         <polygon points="78,68 92,72 78,77" fill="#ef4444"/>
-        <!-- 登山に挑戦する人（赤いダウン＆ザック＆ピッケル） -->
         <g transform="translate(52, 74)">
           <rect x="-4" y="10" width="6" height="10" rx="2" fill="#f59e0b"/>
           <circle cx="5" cy="5" r="3.5" fill="#fde68a"/>
@@ -1377,22 +1370,16 @@
 
       <!-- キリン (15回: 3.3m) -->
       <svg id="lmGiraffe" class="landmark landmark-giraffe" viewBox="0 0 140 220" aria-hidden="true">
-        <!-- 脚 -->
         <rect x="44" y="138" width="9" height="80" rx="4" fill="#d97706"/>
         <rect x="66" y="138" width="9" height="80" rx="4" fill="#b45309"/>
-        <!-- 尻尾 -->
         <path d="M36 124 Q20 146 24 166" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
         <circle cx="24" cy="168" r="5" fill="#78350f"/>
-        <!-- 胴体 -->
         <ellipse cx="60" cy="126" rx="28" ry="19" fill="#f59e0b"/>
-        <!-- 長い首 -->
         <path d="M74 114 L92 34 L108 38 L88 124 Z" fill="#f59e0b"/>
-        <!-- 模様 -->
         <circle cx="52" cy="122" r="5.5" fill="#92400e"/>
         <circle cx="66" cy="132" r="6" fill="#92400e"/>
         <circle cx="88" cy="84" r="4.5" fill="#92400e"/>
         <circle cx="94" cy="64" r="4" fill="#92400e"/>
-        <!-- 頭・耳・角 -->
         <line x1="98" y1="30" x2="96" y2="16" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
         <circle cx="96" cy="15" r="3" fill="#78350f"/>
         <line x1="106" y1="32" x2="108" y2="18" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
@@ -1404,18 +1391,13 @@
 
       <!-- 信号機 (16回: 6.6m) -->
       <svg id="lmHouse" class="landmark landmark-house" viewBox="0 0 160 180" aria-hidden="true">
-        <!-- 支柱 -->
         <rect x="116" y="18" width="12" height="162" rx="3" fill="#475569"/>
         <rect x="104" y="172" width="36" height="8" rx="2" fill="#334155"/>
-        <!-- アーム -->
         <rect x="26" y="42" width="96" height="8" rx="2" fill="#64748b"/>
-        <!-- 信号機本体 -->
         <rect x="18" y="28" width="84" height="34" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-        <!-- 青・黄・赤のライト -->
         <circle cx="36" cy="45" r="9.5" fill="#10b981"/>
         <circle cx="60" cy="45" r="9.5" fill="#f59e0b" opacity="0.45"/>
         <circle cx="84" cy="45" r="9.5" fill="#ef4444" opacity="0.45"/>
-        <!-- ひさし（簡易ハイライト） -->
         <path d="M27 38 A9.5 9.5 0 0 1 45 38" fill="none" stroke="#a7f3d0" stroke-width="2" stroke-linecap="round"/>
       </svg>
 
@@ -1435,16 +1417,11 @@
 
       <!-- シロナガスクジラ (18回: 26.2m) -->
       <svg id="lmWhale" class="landmark landmark-whale" viewBox="0 0 160 220" aria-hidden="true">
-        <!-- 潮吹き -->
         <path d="M74 28 Q64 12 52 16 M86 28 Q96 12 108 16" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
-        <!-- クジラ本体（縦向きで尾びれが上・頭が下のジャンプ／直立シルエット） -->
         <path d="M80 28 C118 28 130 68 124 122 C118 162 104 186 92 198 L120 212 L114 218 L80 206 L46 218 L40 212 L68 198 C56 186 42 162 36 122 C30 68 42 28 80 28 Z" fill="#1d4ed8"/>
-        <!-- お腹の模様 -->
         <path d="M62 42 C80 38 98 42 104 56 C108 78 102 106 80 124 C58 106 52 78 56 56 Z" fill="#93c5fd" opacity="0.65"/>
-        <!-- 胸びれ -->
         <path d="M36 96 Q14 106 10 124 Q26 120 40 112 Z" fill="#1e40af"/>
         <path d="M124 96 Q146 106 150 124 Q134 120 120 112 Z" fill="#1e40af"/>
-        <!-- 目 -->
         <circle cx="52" cy="56" r="3" fill="#0f172a"/>
         <circle cx="108" cy="56" r="3" fill="#0f172a"/>
       </svg>
@@ -1471,7 +1448,6 @@
 
       <!-- 東京都庁 (21回: 209.7m) -->
       <svg id="lmTocho" class="landmark landmark-tocho" viewBox="0 0 160 220" aria-hidden="true">
-        <!-- 新宿野村ビル（高さ約209m）風：白基調・スリムな縦ライン -->
         <rect x="44" y="14" width="72" height="206" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
         <rect x="52" y="14" width="56" height="206" fill="#f8fafc" opacity="0.6"/>
         <g fill="#38bdf8" opacity="0.55">
@@ -1515,16 +1491,11 @@
 
       <!-- 観測気球 / ラジオゾンデ (28回: 26.8km) -->
       <svg id="lmBalloon" class="landmark landmark-balloon" viewBox="0 0 80 130" aria-hidden="true">
-        <!-- 白い大型の気球本体 -->
         <circle cx="40" cy="38" r="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
         <ellipse cx="32" cy="28" rx="9" ry="12" transform="rotate(-18 32 28)" fill="#ffffff" opacity="0.8"/>
-        <!-- 結び目 -->
         <polygon points="36,65 44,65 42,72 38,72" fill="#94a3b8"/>
-        <!-- ロープ -->
         <line x1="40" y1="72" x2="40" y2="104" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <!-- パラシュート風の赤い目印 -->
         <path d="M33 84 Q40 78 47 84 Z" fill="#ef4444"/>
-        <!-- 観測機器（ラジオゾンデ） -->
         <rect x="30" y="104" width="20" height="16" rx="2.5" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
         <line x1="40" y1="120" x2="40" y2="128" stroke="#e2e8f0" stroke-width="1.5"/>
       </svg>
@@ -1541,15 +1512,10 @@
 
       <!-- 日本地図＋東京〜札幌の直線距離 (33回: 859.0km) -->
       <svg id="lmJapan" class="landmark landmark-japan" viewBox="0 0 140 160" aria-hidden="true">
-        <!-- 北海道 -->
         <path d="M90 12 L112 18 L122 30 L108 42 L94 38 L86 44 L80 34 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-        <!-- 本州 -->
         <path d="M84 48 L96 54 L94 74 L84 96 L72 108 L54 114 L38 118 L32 110 L46 98 L64 88 L74 68 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-        <!-- 四国 -->
         <path d="M48 118 L64 116 L60 126 L46 124 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1"/>
-        <!-- 九州 -->
         <path d="M28 120 L40 122 L38 140 L26 144 L22 130 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
-        <!-- 東京〜札幌の直線（赤い点線＋ピン） -->
         <line x1="82" y1="92" x2="98" y2="28" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round"/>
         <circle cx="82" cy="92" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
         <circle cx="98" cy="28" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
@@ -1557,17 +1523,13 @@
 
       <!-- 気象衛星 (34回: 1,718km) -->
       <svg id="lmWeatherSat" class="landmark landmark-weather-sat" viewBox="0 0 120 70" aria-hidden="true">
-        <!-- ソーラーパネル（片側長め・気象衛星ひまわり風） -->
         <rect x="6" y="24" width="42" height="22" rx="2" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
         <line x1="20" y1="24" x2="20" y2="46" stroke="#e0f2fe" stroke-width="1"/>
         <line x1="34" y1="24" x2="34" y2="46" stroke="#e0f2fe" stroke-width="1"/>
         <line x1="6" y1="35" x2="48" y2="35" stroke="#e0f2fe" stroke-width="1"/>
-        <!-- アーム -->
         <rect x="48" y="33" width="12" height="4" fill="#cbd5e1"/>
-        <!-- 衛星本体 -->
         <rect x="60" y="20" width="28" height="30" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
         <circle cx="74" cy="35" r="7" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
-        <!-- アンテナ・ブーム -->
         <line x1="88" y1="28" x2="108" y2="20" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
         <circle cx="109" cy="19" r="3" fill="#fde047"/>
         <line x1="74" y1="50" x2="74" y2="62" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
@@ -1576,22 +1538,17 @@
 
       <!-- GPS衛星 (38回: 27,488km) -->
       <svg id="lmGPS" class="landmark landmark-gps" viewBox="0 0 140 60" aria-hidden="true">
-        <!-- 左ソーラーパネル -->
         <rect x="8" y="18" width="38" height="24" rx="2" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
         <line x1="20" y1="18" x2="20" y2="42" stroke="#e0f2fe" stroke-width="1"/>
         <line x1="33" y1="18" x2="33" y2="42" stroke="#e0f2fe" stroke-width="1"/>
         <line x1="8" y1="30" x2="46" y2="30" stroke="#e0f2fe" stroke-width="1"/>
-        <!-- アーム -->
         <rect x="46" y="28" width="10" height="4" fill="#cbd5e1"/>
         <rect x="84" y="28" width="10" height="4" fill="#cbd5e1"/>
-        <!-- 右ソーラーパネル -->
         <rect x="94" y="18" width="38" height="24" rx="2" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
         <line x1="107" y1="18" x2="107" y2="42" stroke="#e0f2fe" stroke-width="1"/>
         <line x1="120" y1="18" x2="120" y2="42" stroke="#e0f2fe" stroke-width="1"/>
         <line x1="94" y1="30" x2="132" y2="30" stroke="#e0f2fe" stroke-width="1"/>
-        <!-- 本体 -->
         <rect x="56" y="17" width="28" height="26" rx="4" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.5"/>
-        <!-- アンテナ -->
         <circle cx="70" cy="49" r="3.5" fill="#e2e8f0"/>
         <path d="M62 43 Q70 50 78 43" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round"/>
       </svg>
@@ -1608,21 +1565,16 @@
 
     <!-- 31回目専用：タップでぶっ飛ばせる宇宙人 -->
     <svg id="alienActor" class="alien-actor" viewBox="0 0 80 96" aria-label="宇宙人（タップでぶっ飛ばす）" role="button">
-      <!-- 触角 -->
       <line x1="28" y1="22" x2="22" y2="8" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
       <circle cx="22" cy="7" r="4" fill="#fde047"/>
       <line x1="52" y1="22" x2="58" y2="8" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
       <circle cx="58" cy="7" r="4" fill="#fde047"/>
-      <!-- 頭 -->
       <ellipse cx="40" cy="36" rx="22" ry="18" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
-      <!-- 大きな黒い目 -->
       <ellipse cx="30" cy="34" rx="6.5" ry="9" transform="rotate(-14 30 34)" fill="#0f172a"/>
       <ellipse cx="50" cy="34" rx="6.5" ry="9" transform="rotate(14 50 34)" fill="#0f172a"/>
       <circle cx="32" cy="31" r="2" fill="#f8fafc"/>
       <circle cx="48" cy="31" r="2" fill="#f8fafc"/>
-      <!-- 口 -->
       <path d="M36 46 Q40 49 44 46" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round"/>
-      <!-- 体・手足 -->
       <path d="M32 52 L48 52 L52 74 L28 74 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
       <line x1="30" y1="56" x2="14" y2="48" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
       <line x1="50" y1="56" x2="66" y2="62" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/>
@@ -1636,9 +1588,14 @@
         <span class="hud-pill px-3 py-1 rounded-full bg-white/85 text-slate-800 text-xs font-extrabold shadow-sm transition-colors duration-500">
           📄 42
         </span>
-        <button id="verifyToggleBtn" type="button" class="hud-pill px-3 py-1 rounded-full bg-white/85 text-slate-700 text-xs font-bold shadow-sm transition-colors duration-300 active:scale-95">
-          検証モード: OFF
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="bgmToggleBtn" type="button" aria-pressed="false" class="bgm-btn hud-pill px-2.5 py-1 rounded-full bg-white/85 text-slate-700 text-xs font-bold shadow-sm transition-colors duration-300 active:scale-95">
+            🔊 BGM ON
+          </button>
+          <button id="verifyToggleBtn" type="button" class="hud-pill px-3 py-1 rounded-full bg-white/85 text-slate-700 text-xs font-bold shadow-sm transition-colors duration-300 active:scale-95">
+            検証モード: OFF
+          </button>
+        </div>
       </div>
 
       <div class="hud-card rounded-2xl bg-white/88 backdrop-blur px-4 py-3 shadow-md transition-colors duration-500">
@@ -1698,7 +1655,6 @@
           <div class="paper-mid-cut"></div>
           <div class="paper-mid-cut-vertical"></div>
 
-          <!-- 横折り用フラップ -->
           <div class="fold-flap">
             <div class="fold-flap-front"></div>
             <div class="fold-flap-back"></div>
@@ -1708,7 +1664,6 @@
             <div class="fold-flap-left"></div>
           </div>
 
-          <!-- 縦折り用フラップ -->
           <div class="fold-flap-vertical">
             <div class="fold-flap-vertical-top">
               <div class="vf-bottom"></div>
@@ -1744,7 +1699,6 @@
     <div id="finaleOverlay" class="finale-overlay">
       <div class="finale-stars"></div>
 
-      <!-- 宇宙ズームアウト -->
       <div id="finaleSpaceScene" class="finale-space-scene">
         <div class="finale-earth">
           <div class="finale-earth-land" style="left: 24%; top: 18%; width: 42%; height: 28%;"></div>
@@ -1764,7 +1718,6 @@
         </div>
       </div>
 
-      <!-- 月面クローズアップ -->
       <div id="finaleMoonCloseup" class="finale-moon-closeup">
         <div class="finale-moon-surface">
           <div class="finale-crater" style="left: 22%; top: 18%; width: 84px; height: 84px;"></div>
@@ -1805,7 +1758,7 @@
       </div>
     </div>
 
-    <!-- カーマン・ライン解説モーダル -->
+    <!-- 解説モーダル群 -->
     <div id="karmanModal" class="hidden absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="w-full max-w-xs rounded-3xl bg-white p-6 text-center shadow-2xl">
         <div class="text-4xl mb-2">🚀</div>
@@ -1822,7 +1775,6 @@
       </div>
     </div>
 
-    <!-- セイスモサウルス解説モーダル -->
     <div id="dinoModal" class="hidden absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="w-full max-w-xs rounded-3xl bg-white p-6 text-center shadow-2xl">
         <div class="text-4xl mb-2">🦕</div>
@@ -1839,7 +1791,6 @@
       </div>
     </div>
 
-    <!-- 新宿野村ビル解説モーダル -->
     <div id="nomuraModal" class="hidden absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="w-full max-w-xs rounded-3xl bg-white p-6 text-center shadow-2xl">
         <div class="text-4xl mb-2">🏢</div>
@@ -1856,7 +1807,6 @@
       </div>
     </div>
 
-    <!-- 静止軌道解説モーダル -->
     <div id="geoModal" class="hidden absolute inset-0 z-40 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-5">
       <div class="w-full max-w-xs rounded-3xl bg-white p-6 text-center shadow-2xl">
         <div class="text-4xl mb-2">📡</div>
@@ -1875,23 +1825,17 @@
 
     <!-- トップページ -->
     <div id="titleScreen" class="absolute inset-0 z-40 overflow-hidden flex flex-col justify-between items-center p-6 text-center" style="background: radial-gradient(circle at 68% 18%, #254b7a 0%, #102042 46%, #060d1f 100%);">
-      <!-- 星空レイヤー -->
       <div class="absolute inset-0 pointer-events-none opacity-90" style="background-image: radial-gradient(1.5px 1.5px at 12% 14%, #fff, transparent), radial-gradient(1px 1px at 26% 32%, #e2e8f0, transparent), radial-gradient(2px 2px at 48% 10%, #fef08a, transparent), radial-gradient(1.5px 1.5px at 84% 26%, #fff, transparent), radial-gradient(1px 1px at 18% 54%, #bae6fd, transparent), radial-gradient(1.5px 1.5px at 74% 48%, #fff, transparent), radial-gradient(1px 1px at 36% 62%, #e2e8f0, transparent), radial-gradient(1.5px 1.5px at 90% 60%, #fef9c3, transparent);"></div>
 
-      <!-- 輝く満月 -->
       <div class="absolute pointer-events-none" style="top: 7%; right: 12%; width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fefce8 0%, #fef08a 46%, #facc15 88%, #ca8a04 100%); box-shadow: 0 0 55px rgba(254, 240, 138, 0.72), 0 0 110px rgba(253, 224, 71, 0.35);">
         <div style="position: absolute; left: 22%; top: 28%; width: 18px; height: 18px; border-radius: 50%; background: rgba(202, 138, 4, 0.2);"></div>
         <div style="position: absolute; left: 56%; top: 46%; width: 24px; height: 24px; border-radius: 50%; background: rgba(202, 138, 4, 0.16);"></div>
         <div style="position: absolute; left: 38%; top: 68%; width: 14px; height: 14px; border-radius: 50%; background: rgba(202, 138, 4, 0.18);"></div>
       </div>
 
-      <!-- 下部：大きな紙を持って月を見上げる黒いシルエットの人物 -->
       <svg class="absolute left-1/2 -translate-x-1/2 w-full max-w-[400px] h-auto pointer-events-none" style="bottom: 132px;" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <!-- 月明かりのほのかな逆光ハロー（人物を背景から浮かび上がらせる） -->
         <ellipse cx="168" cy="176" rx="92" ry="74" fill="rgba(186, 230, 253, 0.14)"/>
-        <!-- 丘（地面のシルエット：人物より少しだけ明るくして分離） -->
         <path d="M-20 280 Q100 232 220 246 Q310 256 380 280 Z" fill="#0b152c" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1.5"/>
-        <!-- 人物のシルエット（なめらかな曲線＋外側の輪郭だけにリムライトを適用） -->
         <defs>
           <path id="heroBodyCurve" d="
             M 129 266
@@ -1914,29 +1858,22 @@
           "/>
         </defs>
         <g style="filter: drop-shadow(0 0 10px rgba(186, 230, 253, 0.35));">
-          <!-- 外側の輪郭線だけが見えるように、太めの線を背面に敷く -->
           <use href="#heroBodyCurve" fill="none" stroke="rgba(254, 249, 195, 0.62)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
-          <!-- 内側の重なり線を消すため、同形の黒シルエットを前面に重ねる -->
           <use href="#heroBodyCurve" fill="#020617" stroke="none"/>
         </g>
-        <!-- 大きな白い紙（月明かりに少し輝く） -->
         <polygon points="184,126 266,110 284,174 198,192" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" style="filter: drop-shadow(0 0 18px rgba(254, 249, 195, 0.45));"/>
         <line x1="184" y1="126" x2="284" y2="174" stroke="#e2e8f0" stroke-width="1" opacity="0.6"/>
-        <!-- 手前側の手（紙の端を掴むシルエット） -->
         <circle cx="198" cy="158" r="6" fill="#020617"/>
       </svg>
 
-      <!-- 地面の下の暗がり（メニュー背景と自然になじませる） -->
       <div class="absolute bottom-0 left-0 right-0 pointer-events-none" style="height: 150px; background: linear-gradient(180deg, rgba(2,6,23,0) 0%, #020617 24%, #020617 100%);"></div>
 
-      <!-- 上部タイトル -->
       <div class="relative z-10 mt-8 flex flex-col items-center">
         <h1 class="text-8xl font-black text-white tracking-wider leading-none" style="text-shadow: 0 0 32px rgba(254, 240, 138, 0.45), 0 6px 24px rgba(2, 6, 23, 0.9);">
           42
         </h1>
       </div>
 
-      <!-- ボタンエリア（人物の下の地面エリアにコンパクトに配置） -->
       <div class="relative z-10 w-full max-w-xs mb-3 rounded-2xl bg-slate-950/75 backdrop-blur-md border border-slate-400/25 p-3 shadow-2xl">
         <div class="flex flex-col gap-2 w-full">
           <div class="flex gap-2 w-full">
@@ -2012,6 +1949,147 @@
       "🌕 月面到達おめでとう！！ (439,804km)"
     ];
 
+    class BgmManager {
+      constructor(tracks, options = {}) {
+        this.fadeMs = options.fadeMs ?? 900;
+        this.maxVolume = options.maxVolume ?? 0.65;
+        this.muted = false;
+        this.unlocked = false;
+        this.currentKey = null;
+        this.fadeTimers = new Map();
+
+        this.audios = Object.fromEntries(
+          Object.entries(tracks).map(([key, src]) => {
+            const audio = new Audio(src);
+            audio.loop = true;
+            audio.preload = "auto";
+            audio.volume = 0;
+            return [key, audio];
+          })
+        );
+      }
+
+      async unlock(initialKey = "bgm1") {
+        this.unlocked = true;
+        if (!this.currentKey) {
+          await this.switchTo(initialKey, { instant: true });
+        }
+      }
+
+      getTrackKeyForState({ folds = 0, isFinaleStage = false, isCleared = false }) {
+        if (isCleared) return "bgm4";
+        if (isFinaleStage || folds >= 41) return "bgm3";
+        if (folds >= 25) return "bgm2";
+        return "bgm1";
+      }
+
+      async syncWithGameState(state) {
+        const nextKey = this.getTrackKeyForState(state);
+        await this.switchTo(nextKey);
+      }
+
+      async switchTo(key, { instant = false } = {}) {
+        if (!this.audios[key]) return;
+        if (this.currentKey === key && !this.audios[key].paused) return;
+
+        const prevKey = this.currentKey;
+        this.currentKey = key;
+
+        const nextAudio = this.audios[key];
+        const targetVol = this.muted ? 0 : this.maxVolume;
+
+        if (!this.unlocked) return;
+
+        try {
+          if (nextAudio.paused) {
+            await nextAudio.play();
+          }
+        } catch {
+          return;
+        }
+
+        if (instant) {
+          Object.entries(this.audios).forEach(([k, a]) => {
+            this._clearTimer(k);
+            if (k === key) {
+              a.volume = targetVol;
+            } else {
+              a.volume = 0;
+              a.pause();
+            }
+          });
+          return;
+        }
+
+        if (prevKey && prevKey !== key && this.audios[prevKey]) {
+          this._fadeVolume(prevKey, this.audios[prevKey].volume, 0, this.fadeMs, true);
+        }
+        this._fadeVolume(key, nextAudio.volume, targetVol, this.fadeMs, false);
+      }
+
+      setMuted(muted) {
+        this.muted = muted;
+        const btn = document.getElementById("bgmToggleBtn");
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(muted));
+          btn.textContent = muted ? "🔇 BGM OFF" : "🔊 BGM ON";
+        }
+
+        if (!this.currentKey) return;
+        const currentAudio = this.audios[this.currentKey];
+        if (muted) {
+          this._fadeVolume(this.currentKey, currentAudio.volume, 0, 250, false);
+        } else if (this.unlocked) {
+          currentAudio.play().catch(() => {});
+          this._fadeVolume(this.currentKey, currentAudio.volume, this.maxVolume, 400, false);
+        }
+      }
+
+      toggleMute() {
+        this.setMuted(!this.muted);
+      }
+
+      _clearTimer(key) {
+        const id = this.fadeTimers.get(key);
+        if (id) {
+          cancelAnimationFrame(id);
+          this.fadeTimers.delete(key);
+        }
+      }
+
+      _fadeVolume(key, fromVol, toVol, durationMs, pauseOnEnd) {
+        const audio = this.audios[key];
+        if (!audio) return;
+        this._clearTimer(key);
+
+        const start = performance.now();
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / durationMs);
+          audio.volume = fromVol + (toVol - fromVol) * t;
+          if (t < 1) {
+            this.fadeTimers.set(key, requestAnimationFrame(step));
+          } else {
+            this.fadeTimers.delete(key);
+            if (pauseOnEnd && toVol === 0) {
+              audio.pause();
+              audio.currentTime = 0;
+            }
+          }
+        };
+        this.fadeTimers.set(key, requestAnimationFrame(step));
+      }
+    }
+
+    const bgm = new BgmManager({
+      bgm1: "./bgm1.mp3",
+      bgm2: "./bgm2.mp3",
+      bgm3: "./bgm3.mp3",
+      bgm4: "./bgm4.mp3",
+    }, {
+      fadeMs: 900,
+      maxVolume: 0.65,
+    });
+
     // DOM要素
     const gameShellEl = document.getElementById("gameShell");
     const starsLayerEl = document.getElementById("starsLayer");
@@ -2045,6 +2123,7 @@
     const alienActorEl = document.getElementById("alienActor");
 
     const foldCountEl = document.getElementById("foldCount");
+    const bgmToggleBtnEl = document.getElementById("bgmToggleBtn");
     const verifyToggleBtnEl = document.getElementById("verifyToggleBtn");
     const heightTextEl = document.getElementById("heightText");
     const widthTextEl = document.getElementById("widthText");
@@ -2136,6 +2215,14 @@
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
       } catch (e) {}
+    }
+
+    function syncBgm(isCleared = false) {
+      bgm.syncWithGameState({
+        folds,
+        isFinaleStage: isFinale || folds === 41,
+        isCleared: isCleared || finaleDone,
+      });
     }
 
     function formatHeight(n) {
@@ -2268,7 +2355,6 @@
       }
       earthSphereEl.classList.toggle("active", folds >= 40);
 
-      // 31回目（完全に宇宙空間）：少し待つと宇宙人が出現
       if (folds === 31) {
         if (!alienBlasted && !alienActorEl.classList.contains("appear") && !alienTimer) {
           alienTimer = setTimeout(() => {
@@ -2290,7 +2376,6 @@
         alienActorEl.classList.remove("appear", "blasted");
       }
 
-      // ランドマーク切り替え（15回目以降は高速エレベーター風にウィーンと上下移動）
       const landmarkRules = [
         [lmJuiceEl, folds === 10],
         [lmBottleEl, folds === 11],
@@ -2342,7 +2427,6 @@
       const tiltX = -Math.max(8, 22 - folds * 0.35);
       const tiltY = Math.max(-18, -18 + folds * 0.25);
       if (folds >= 40) {
-        // 40回目以降：ぐるっと回って紙を真上から見下ろすトップダウン視点
         cameraRigEl.style.transform = "rotateX(-88deg) rotateY(0deg) translateY(80px)";
       } else {
         cameraRigEl.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
@@ -2366,22 +2450,18 @@
       if (folds <= 14) {
         const widthFolds = Math.ceil(folds / 2);
         const depthFolds = Math.floor(folds / 2);
-        // アニメーションの「半分に折る」と完全に一致させ、折り終わった瞬間に幅が増えないようにする
         displayWidth = Math.max(4, Math.round(200 / Math.pow(2, widthFolds)));
         displayDepth = Math.max(4, Math.round(200 / Math.pow(2, depthFolds)));
       } else {
         const localStep = (folds - 15) % ZOOM_STEP_FOLDS;
         const widthFolds = Math.ceil((localStep + 1) / 2);
         const depthFolds = Math.floor((localStep + 1) / 2);
-        // 奇数回目は横幅だけ半分、偶数回目は奥行きだけ半分にして、折ったあとに幅が増えないようにする
         displayWidth = Math.max(12, Math.round(220 / Math.pow(2, widthFolds)));
         displayDepth = Math.max(12, Math.round(220 / Math.pow(2, depthFolds)));
       }
 
       let displayHeight;
       if (folds <= 7) {
-        // 14回目(200px)から逆算すると7回目は約1.56px。
-        // 0〜7回目は画面上で表現できる最小の厚み(1.5px)のまま高くならず、ただ折るだけにする
         displayHeight = 1.5;
         paperFrontEl.classList.remove("discrete-layers");
         paperRightEl.classList.remove("discrete-layers");
@@ -2390,14 +2470,12 @@
         paperRightEl.style.background = "#e2e8f0";
         paperMidCutEl.style.background = "#e2e8f0";
       } else if (folds <= 14) {
-        // 14回目(200px)から逆算して半分・半分にしていき、毎回きっちり2倍(倍々)に伸ばす
         const exactHeight = 200 / Math.pow(2, 14 - folds);
         displayHeight = exactHeight;
         paperFrontEl.classList.remove("discrete-layers");
         paperRightEl.classList.remove("discrete-layers");
         paperMidCutEl.classList.remove("discrete-layers");
         if (folds <= 9) {
-          // 8〜9回目(約3〜6px)は少しだけ層が見え始める
           paperFrontEl.style.background =
             "repeating-linear-gradient(180deg, #ffffff 0px, #ffffff 2.5px, #cbd5e1 2.5px, #cbd5e1 3.5px)";
           paperRightEl.style.background =
@@ -2405,13 +2483,11 @@
           paperMidCutEl.style.background =
             "repeating-linear-gradient(180deg, #e2e8f0 0px, #e2e8f0 2.5px, #94a3b8 2.5px, #94a3b8 3.5px)";
         } else {
-          // 10回目(12.5px)以降は高密度な層の横線を表示
           paperFrontEl.style.background = "";
           paperRightEl.style.background = "";
           paperMidCutEl.style.background = "";
         }
       } else {
-        // 15回目（キリン）以降は今のまま
         paperFrontEl.classList.remove("discrete-layers");
         paperRightEl.classList.remove("discrete-layers");
         paperMidCutEl.classList.remove("discrete-layers");
@@ -2426,6 +2502,8 @@
       paperStackEl.style.setProperty("--paper-depth", `${displayDepth}px`);
       paperStackEl.style.setProperty("--paper-half-depth", `${displayDepth / 2}px`);
       paperStackEl.style.setProperty("--paper-height", `${displayHeight}px`);
+
+      syncBgm(false);
     }
 
     function showFeedback(text, color) {
@@ -2452,6 +2530,7 @@
         continueBtnEl.classList.add("hidden");
         retryBtnEl.classList.add("mt-5");
         retryBtnEl.classList.remove("mt-2.5");
+        syncBgm(true);
       } else {
         resultEmojiEl.textContent = "💥";
         resultTitleEl.textContent = "折り目がズレた！";
@@ -2471,11 +2550,12 @@
       resultModalEl.classList.remove("hidden");
     }
 
-    function attemptFold(e) {
+    async function attemptFold(e) {
       if (e) {
         e.preventDefault();
         e.stopPropagation();
       }
+      await bgm.unlock("bgm1");
       if (isFinale) {
         handleFinaleTap(e);
         return;
@@ -2573,6 +2653,7 @@
       finaleBridgeFlapEl.classList.remove("swing-to-moon");
       finaleBridgeFlapEl.style.transform = "rotate(-180deg)";
       finaleOverlayEl.classList.add("active");
+      syncBgm(false);
     }
 
     function startFinaleSequence() {
@@ -2580,13 +2661,13 @@
       finaleDone = true;
       playing = false;
       prepareFinaleStage();
+      syncBgm(true);
       showFeedback("BRIDGE COMPLETE!", "#fde047");
       playTone(520, 0.14, "sine", 0.12);
 
       void finaleBridgeFlapEl.offsetWidth;
       finaleBridgeFlapEl.classList.add("swing-to-moon");
 
-      // 45度回る→30度戻る→一気に月までの効果音アクセント
       setTimeout(() => playTone(380, 0.08, "triangle", 0.09), 580);
       setTimeout(() => playTone(290, 0.08, "triangle", 0.08), 960);
       setTimeout(() => playTone(880, 0.24, "sine", 0.12), 1200);
@@ -2610,7 +2691,6 @@
         e.preventDefault();
         e.stopPropagation();
       }
-      // 42回目は自動アニメーションに統一したため連打処理は無効
     }
 
     function continueGame() {
@@ -2622,6 +2702,7 @@
       isFolding = false;
       resultModalEl.classList.add("hidden");
       showFeedback("CONTINUE!", "#f59e0b");
+      syncBgm(false);
     }
 
     function resetGame() {
@@ -2640,15 +2721,18 @@
       resultModalEl.classList.add("hidden");
       updateDifficulty();
       updateUI();
+      bgm.switchTo("bgm1");
     }
 
-    function startMode(isVerify) {
+    async function startMode(isVerify) {
+      await bgm.unlock("bgm1");
       verifyMode = isVerify;
       titleScreenEl.classList.add("hidden");
       resetGame();
     }
 
-    function startFinaleOnly() {
+    async function startFinaleOnly() {
+      await bgm.unlock("bgm1");
       const selectedFold = Number(verifyFoldSelectEl.value || 42);
       verifyMode = true;
       titleScreenEl.classList.add("hidden");
@@ -2705,6 +2789,16 @@
       }
       requestAnimationFrame(loop);
     }
+
+    bgmToggleBtnEl.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await bgm.unlock(bgm.getTrackKeyForState({
+        folds,
+        isFinaleStage: isFinale || folds === 41,
+        isCleared: finaleDone,
+      }));
+      bgm.toggleMute();
+    });
 
     gaugeContainerEl.addEventListener("pointerdown", attemptFold);
     stageEl.addEventListener("pointerdown", attemptFold);
@@ -2785,7 +2879,6 @@
       }
     });
 
-    // 検証2の回数セレクトを初期化（0〜42回、デフォルト42回）
     for (let i = 0; i <= MAX_FOLDS; i++) {
       const opt = document.createElement("option");
       opt.value = String(i);
