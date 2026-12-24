@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -1084,8 +1085,8 @@
       76% { transform: translate(170px, 56px) scale(1, 0.88); }
       100% { transform: translate(170px, 48px) scale(1); }
     }
-    .finale-hero.banzai .arm-left { transform: rotate(-135deg); }
-    .finale-hero.banzai .arm-right { transform: rotate(135deg); }
+    .finale-hero.banzai .arm-left { transform: rotate(78deg); }
+    .finale-hero.banzai .arm-right { transform: rotate(-78deg); }
     .finale-hero.banzai {
       animation: heroJumpToMoon 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards, heroHappyBounce 0.5s ease 0.95s infinite alternate;
     }
@@ -1269,6 +1270,76 @@
       bottom: -1px;
       z-index: 3;
       left: 0%;
+    }
+
+    /* 結果オーバーレイ：クリア時のみ下部コンパクト配置にして主人公を隠さない */
+    .result-card {
+      width: 100%;
+      max-width: 20rem;
+      border-radius: 1.5rem;
+      background: #ffffff;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transition: all 0.25s ease;
+    }
+    .result-actions {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+    #resultModal.cleared-bottom .result-card {
+      max-width: 100%;
+      padding: 0.875rem 1rem 1rem;
+      border-radius: 1.25rem;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      box-shadow: 0 -10px 30px rgba(2, 6, 23, 0.55);
+    }
+    #resultModal.cleared-bottom #resultEmoji {
+      display: none;
+    }
+    #resultModal.cleared-bottom #resultTitle {
+      color: #fde047;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    #resultModal.cleared-bottom #resultSummary {
+      color: #f8fafc;
+      font-size: 0.75rem;
+      margin-top: 0.2rem;
+    }
+    #resultModal.cleared-bottom #resultDetail {
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      margin-top: 0.15rem;
+    }
+    #resultModal.cleared-bottom .result-actions {
+      margin-top: 0.65rem;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    #resultModal.cleared-bottom #shareXBtn,
+    #resultModal.cleared-bottom #retryBtn,
+    #resultModal.cleared-bottom #toTitleBtn {
+      margin-top: 0 !important;
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+      font-size: 0.75rem;
+      border-radius: 0.875rem;
+    }
+    #resultModal.cleared-bottom #shareXBtn {
+      width: 100%;
+      background: #020617;
+      border-color: rgba(253, 224, 71, 0.5);
+    }
+    #resultModal.cleared-bottom #retryBtn,
+    #resultModal.cleared-bottom #toTitleBtn {
+      flex: 1 1 0%;
+      width: auto;
     }
 
     .bgm-btn[aria-pressed="true"] {
@@ -1728,8 +1799,8 @@
         <svg id="finaleHero" class="finale-hero" viewBox="0 0 56 82" aria-hidden="true">
           <circle cx="28" cy="14" r="10" fill="#0f172a"/>
           <path d="M19 28 Q28 24 37 28 L39 54 L34 54 L32 80 L28 80 L28 58 L24 80 L20 80 L22 54 L17 54 Z" fill="#0f172a"/>
-          <path class="arm-left" d="M21 32 L8 46 L12 50 L23 38 Z" fill="#0f172a"/>
-          <path class="arm-right" d="M35 32 L48 46 L44 50 L33 38 Z" fill="#0f172a"/>
+          <path class="arm-left" d="M21 32 L3 46 L7 51 L23 39 Z" fill="#0f172a"/>
+          <path class="arm-right" d="M35 32 L53 46 L49 51 L33 39 Z" fill="#0f172a"/>
         </svg>
       </div>
 
@@ -1740,21 +1811,29 @@
 
     <!-- 結果オーバーレイ -->
     <div id="resultModal" class="hidden absolute inset-0 z-30 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-5">
-      <div class="w-full max-w-xs rounded-3xl bg-white p-6 text-center shadow-2xl">
+      <div class="result-card">
         <div id="resultEmoji" class="text-5xl mb-2">💥</div>
         <h2 id="resultTitle" class="text-xl font-black text-slate-900">折り目がズレた！</h2>
         <p id="resultSummary" class="mt-2 text-sm font-bold text-slate-600">0回で限界突破ならず</p>
         <p id="resultDetail" class="mt-1 text-xs font-semibold text-slate-400">到達高度: 0.1 mm</p>
 
-        <button id="continueBtn" type="button" class="hidden mt-5 w-full py-3 rounded-2xl bg-amber-400 text-slate-900 font-black text-sm shadow-lg active:scale-95 transition">
-          コンティニュー（残り2回）
-        </button>
-        <button id="retryBtn" type="button" class="mt-5 w-full py-3 rounded-2xl bg-slate-900 text-white font-black text-sm shadow-lg active:scale-95 transition">
-          もう一回折る
-        </button>
-        <button id="toTitleBtn" type="button" class="mt-2.5 w-full py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">
-          トップへ戻る
-        </button>
+        <div class="result-actions">
+          <button id="continueBtn" type="button" class="hidden w-full py-3 rounded-2xl bg-amber-400 text-slate-900 font-black text-sm shadow-lg active:scale-95 transition">
+            コンティニュー（残り2回）
+          </button>
+          <button id="shareXBtn" type="button" class="w-full py-3 rounded-2xl bg-slate-950 text-white font-black text-sm shadow-lg active:scale-95 transition flex items-center justify-center gap-2 border border-slate-700">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            Xでシェアする
+          </button>
+          <button id="retryBtn" type="button" class="w-full py-3 rounded-2xl bg-slate-900 text-white font-black text-sm shadow-lg active:scale-95 transition">
+            もう一回折る
+          </button>
+          <button id="toTitleBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">
+            トップへ戻る
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1957,6 +2036,7 @@
         this.unlocked = false;
         this.currentKey = null;
         this.fadeTimers = new Map();
+        this.primedKeys = new Set();
 
         this.audios = Object.fromEntries(
           Object.entries(tracks).map(([key, src]) => {
@@ -1969,8 +2049,27 @@
         );
       }
 
+      // ユーザー操作時に全トラックを一度だけプライミングし、setTimeout内の自動切替でもブロックされないようにする
       async unlock(initialKey = "bgm1") {
+        const firstUnlock = !this.unlocked;
         this.unlocked = true;
+
+        if (firstUnlock) {
+          const entries = Object.entries(this.audios);
+          await Promise.all(entries.map(async ([key, audio]) => {
+            if (this.primedKeys.has(key) || key === initialKey) return;
+            try {
+              audio.volume = 0;
+              await audio.play();
+              audio.pause();
+              audio.currentTime = 0;
+              this.primedKeys.add(key);
+            } catch {
+              // ファイル未配置や一時ブロック時は無視して他トラックへ影響させない
+            }
+          }));
+        }
+
         if (!this.currentKey) {
           await this.switchTo(initialKey, { instant: true });
         }
@@ -1989,24 +2088,31 @@
       }
 
       async switchTo(key, { instant = false } = {}) {
-        if (!this.audios[key]) return;
-        if (this.currentKey === key && !this.audios[key].paused) return;
-
-        const prevKey = this.currentKey;
-        this.currentKey = key;
-
         const nextAudio = this.audios[key];
-        const targetVol = this.muted ? 0 : this.maxVolume;
-
+        if (!nextAudio) return;
+        if (this.currentKey === key && !nextAudio.paused) return;
         if (!this.unlocked) return;
 
-        try {
-          if (nextAudio.paused) {
+        const prevKey = this.currentKey;
+        const targetVol = this.muted ? 0 : this.maxVolume;
+
+        // 先に次のトラックの再生を試み、成功してから currentKey 更新・前トラックのフェードアウトを行う
+        if (nextAudio.paused) {
+          this._clearTimer(key);
+          nextAudio.volume = 0;
+          try {
+            if (prevKey !== key) {
+              nextAudio.currentTime = 0;
+            }
             await nextAudio.play();
+            this.primedKeys.add(key);
+          } catch {
+            // 再生に失敗した場合は前のBGMや currentKey を壊さずに戻る
+            return;
           }
-        } catch {
-          return;
         }
+
+        this.currentKey = key;
 
         if (instant) {
           Object.entries(this.audios).forEach(([k, a]) => {
@@ -2016,6 +2122,7 @@
             } else {
               a.volume = 0;
               a.pause();
+              a.currentTime = 0;
             }
           });
           return;
@@ -2122,6 +2229,13 @@
     const lmMoonEl = document.getElementById("lmMoon");
     const alienActorEl = document.getElementById("alienActor");
 
+    const allLandmarks = [
+      lmJuiceEl, lmBottleEl, lmConeEl, lmBatEl, lmPersonEl, lmGiraffeEl,
+      lmHouseEl, lmBuildingEl, lmWhaleEl, lmDinoEl, lmLibertyEl, lmTochoEl,
+      lmTokyoTowerEl, lmSkytreeEl, lmCloudsEl, lmAsoEl, lmFujiEl, lmEverestEl,
+      lmPlaneEl, lmBalloonEl, lmISSEl, lmJapanEl, lmWeatherSatEl, lmGPSEl, lmMoonEl
+    ];
+
     const foldCountEl = document.getElementById("foldCount");
     const bgmToggleBtnEl = document.getElementById("bgmToggleBtn");
     const verifyToggleBtnEl = document.getElementById("verifyToggleBtn");
@@ -2159,6 +2273,7 @@
     const resultSummaryEl = document.getElementById("resultSummary");
     const resultDetailEl = document.getElementById("resultDetail");
     const continueBtnEl = document.getElementById("continueBtn");
+    const shareXBtnEl = document.getElementById("shareXBtn");
     const retryBtnEl = document.getElementById("retryBtn");
     const toTitleBtnEl = document.getElementById("toTitleBtn");
     const titleScreenEl = document.getElementById("titleScreen");
@@ -2177,6 +2292,7 @@
 
     // ゲーム状態
     let folds = 0;
+    let perfectCount = 0;
     let bestFolds = Number(localStorage.getItem("foldToMoonBest") || 0);
     let pos = 0;
     let dir = 1;
@@ -2223,6 +2339,32 @@
         isFinaleStage: isFinale || folds === 41,
         isCleared: isCleared || finaleDone,
       });
+    }
+
+    // 紙ブロックとランドマークの残留アニメーション・タイマーを完全にリセット
+    function resetVisualAnimations() {
+      paperStackEl.classList.remove(
+        "paper-elevator-scroll",
+        "folding",
+        "folding-heavy",
+        "folding-vertical",
+        "folding-heavy-vertical",
+        "zoom-in-pulse",
+        "anchored-bottom"
+      );
+      void paperStackEl.offsetWidth;
+
+      allLandmarks.forEach((el) => {
+        if (!el) return;
+        el.classList.remove("active", "elevator-in", "elevator-out");
+      });
+
+      if (alienTimer) {
+        clearTimeout(alienTimer);
+        alienTimer = null;
+      }
+      alienBlasted = false;
+      alienActorEl.classList.remove("appear", "blasted");
     }
 
     function formatHeight(n) {
@@ -2526,28 +2668,40 @@
         resultSummaryEl.textContent = verifyMode
           ? "42回分の演出チェック完了！"
           : "42回すべて成功！おめでとうございます！";
-        resultDetailEl.textContent = `最終厚み: ${formatHeight(folds)} / 横幅: ${formatWidth(folds)}`;
+        resultDetailEl.textContent = `最終厚み: ${formatHeight(folds)} / PERFECT: ${perfectCount}回`;
         continueBtnEl.classList.add("hidden");
-        retryBtnEl.classList.add("mt-5");
-        retryBtnEl.classList.remove("mt-2.5");
-        syncBgm(true);
+        // クリア時は月面で喜ぶ主人公が見えるよう下部コンパクト配置＋背景ブラーなしにする
+        resultModalEl.classList.remove("items-center", "bg-slate-950/75", "backdrop-blur-sm", "p-5");
+        resultModalEl.classList.add("items-end", "bg-transparent", "px-3", "pb-3", "pt-0", "cleared-bottom");
       } else {
         resultEmojiEl.textContent = "💥";
         resultTitleEl.textContent = "折り目がズレた！";
         resultSummaryEl.textContent = `${folds}回で限界突破ならず`;
-        resultDetailEl.textContent = `到達高度: ${formatHeight(folds)}`;
+        resultDetailEl.textContent = `到達高度: ${formatHeight(folds)} / PERFECT: ${perfectCount}回`;
+        // ゲームオーバー時は従来どおり中央配置＋暗転ブラー
+        resultModalEl.classList.remove("items-end", "bg-transparent", "px-3", "pb-3", "pt-0", "cleared-bottom");
+        resultModalEl.classList.add("items-center", "bg-slate-950/75", "backdrop-blur-sm", "p-5");
         if (continuesLeft > 0) {
           continueBtnEl.textContent = `コンティニュー（残り${continuesLeft}回）`;
           continueBtnEl.classList.remove("hidden");
-          retryBtnEl.classList.remove("mt-5");
-          retryBtnEl.classList.add("mt-2.5");
         } else {
           continueBtnEl.classList.add("hidden");
-          retryBtnEl.classList.add("mt-5");
-          retryBtnEl.classList.remove("mt-2.5");
         }
       }
       resultModalEl.classList.remove("hidden");
+    }
+
+    function restoreResultModalStyle() {
+      resultModalEl.classList.remove("items-end", "bg-transparent", "px-3", "pb-3", "pt-0", "cleared-bottom");
+      resultModalEl.classList.add("items-center", "bg-slate-950/75", "backdrop-blur-sm", "p-5");
+    }
+
+    function shareToX() {
+      const statusText = finaleDone ? "🌕 42回折って月面に到達！" : `📄 ${folds}回折った！（高度 ${formatHeight(folds)}）`;
+      const text = `紙を42回折って月を目指せ！\n${statusText}\nPERFECT: ${perfectCount}回\n#42`;
+      const gameUrl = "https://gstrikest.github.io/42/";
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(gameUrl)}`;
+      window.open(shareUrl, "_blank", "noopener,noreferrer");
     }
 
     async function attemptFold(e) {
@@ -2584,6 +2738,7 @@
         }
 
         if (perfect) {
+          perfectCount += 1;
           showFeedback("PERFECT!", "#f59e0b");
           playTone(660 + nextFolds * 12, 0.11, "sine", 0.1);
         } else {
@@ -2680,7 +2835,7 @@
         }, 450);
         setTimeout(() => {
           isFinale = false;
-          finaleOverlayEl.classList.remove("active");
+          // クリア時は月面で喜ぶ主人公を残したまま下部メニューを表示
           showResult(true);
         }, 2600);
       }, 2250);
@@ -2707,6 +2862,7 @@
 
     function resetGame() {
       folds = 0;
+      perfectCount = 0;
       continuesLeft = 2;
       pos = 0;
       dir = 1;
@@ -2718,7 +2874,10 @@
       finaleSpaceSceneEl.classList.remove("zoom-to-moon");
       finaleMoonCloseupEl.classList.remove("active");
       finaleHeroEl.classList.remove("jumping", "banzai");
+      finaleBridgeFlapEl.classList.remove("swing-to-moon");
+      restoreResultModalStyle();
       resultModalEl.classList.add("hidden");
+      resetVisualAnimations();
       updateDifficulty();
       updateUI();
       bgm.switchTo("bgm1");
@@ -2735,7 +2894,9 @@
       await bgm.unlock("bgm1");
       const selectedFold = Number(verifyFoldSelectEl.value || 42);
       verifyMode = true;
+      perfectCount = 0;
       titleScreenEl.classList.add("hidden");
+      restoreResultModalStyle();
       resultModalEl.classList.add("hidden");
       pos = 0;
       dir = 1;
@@ -2748,6 +2909,7 @@
       finaleMoonCloseupEl.classList.remove("active");
       finaleHeroEl.classList.remove("jumping", "banzai");
       finaleBridgeFlapEl.classList.remove("swing-to-moon");
+      resetVisualAnimations();
 
       if (selectedFold >= MAX_FOLDS) {
         folds = MAX_FOLDS;
@@ -2767,6 +2929,15 @@
 
     function backToTitle() {
       playing = false;
+      isFolding = false;
+      isFinale = false;
+      finaleOverlayEl.classList.remove("active");
+      finaleSpaceSceneEl.classList.remove("zoom-to-moon");
+      finaleMoonCloseupEl.classList.remove("active");
+      finaleHeroEl.classList.remove("jumping", "banzai");
+      finaleBridgeFlapEl.classList.remove("swing-to-moon");
+      resetVisualAnimations();
+      restoreResultModalStyle();
       resultModalEl.classList.add("hidden");
       titleScreenEl.classList.remove("hidden");
     }
@@ -2861,6 +3032,7 @@
       }
     });
     continueBtnEl.addEventListener("click", continueGame);
+    shareXBtnEl.addEventListener("click", shareToX);
     retryBtnEl.addEventListener("click", resetGame);
     toTitleBtnEl.addEventListener("click", backToTitle);
     playModeBtnEl.addEventListener("click", () => startMode(false));
@@ -2893,3 +3065,4 @@
   </script>
 </body>
 </html>
+```
